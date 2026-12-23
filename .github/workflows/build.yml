@@ -1,4 +1,4 @@
-ame: APK
+name: APK
 on: [push, workflow_dispatch]
 jobs:
   build:
