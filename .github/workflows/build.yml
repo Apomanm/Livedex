@@ -9,6 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
-      - run: unzip -o LiveDex.zip && gradle assembleDebug
+      - run: if [ -f LiveDex.zip ]; then unzip -o LiveDex.zip; fi
+      - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: LiveDex-apk, path: app/build/outputs/apk/debug/*.apk }
